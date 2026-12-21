@@ -702,18 +702,10 @@ export class LeaguesService {
     }
   }
 
-  private async joinWeekFor(season: number, week: number): Promise<number> {
-    const fixtures = await this.fixturesOfWeek(season, week);
-    if (fixtures === null) {
-      this.logger.warn(
-        `Partite della giornata ${week} non leggibili: entro dalla successiva per prudenza`,
-      );
-      // Nel dubbio si slitta: far entrare per sbaglio a giornata in corso
-      // falsa la classifica, far aspettare una giornata no.
-      return week + 1;
-    }
-
-    return resolveJoinFromWeek(week, fixtures);
+  /** Da quale giornata conta chi entra adesso: quella in corso (vedi join-week.ts). */
+  // eslint-disable-next-line @typescript-eslint/require-await
+  private async joinWeekFor(_season: number, week: number): Promise<number> {
+    return resolveJoinFromWeek(week);
   }
 
   /** La giornata da mostrare nella classifica di giornata di una lega. */
