@@ -1,10 +1,13 @@
 /**
  * Da quale giornata comincia a contare chi entra adesso.
  *
- * La regola: se la giornata in corso ha già visto un fischio d'inizio, si
- * entra dalla successiva. Senza, chi entra a giornata finita si porterebbe in
- * dote dei punti fatti quando i risultati erano già noti — e il primo a
- * farlo rovinerebbe la classifica per tutti gli altri.
+ * La regola (dal 21/12/2026): conta la giornata in corso, anche se è già
+ * cominciata. Un pronostico non si può fare né cambiare dopo il fischio
+ * d'inizio (gaming-services lo rifiuta in entrambi i punti in cui si salva),
+ * quindi i punti di una giornata sono fatti prima dei risultati in qualunque
+ * momento uno entri nella lega. Prima si slittava alla successiva appena una
+ * partita era iniziata: una lega creata fra amici il venerdì sera partiva
+ * vuota fino al turno dopo, con i pronostici di tutti già fatti.
  */
 
 /** Le forme in cui l'orario di una partita può arrivare da gaming-services. */
@@ -33,14 +36,8 @@ export function weekHasStarted(
   });
 }
 
-export function resolveJoinFromWeek(
-  currentWeek: number,
-  fixturesOfCurrentWeek: FixtureLike[],
-  now: Date = new Date(),
-): number {
-  return weekHasStarted(fixturesOfCurrentWeek, now)
-    ? currentWeek + 1
-    : currentWeek;
+export function resolveJoinFromWeek(currentWeek: number): number {
+  return currentWeek;
 }
 
 /**
